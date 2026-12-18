@@ -2,15 +2,20 @@
 ---
 [![IEEE Xplore](https://img.shields.io/badge/IEEE%20Xplore-PDF-blue.svg)](https://ieeexplore.ieee.org/document/10888012)
 [![ISCA DOI](https://img.shields.io/badge/ISCA/DOI-10.21437/Interspeech.2025--1443-blue.svg)](https://doi.org/10.21437/Interspeech.2025-1443)
+[![Hugging Face Spaces](https://img.shields.io/badge/Hugging%20Face-Spaces-yellow?logo=huggingface&logoColor=black)](https://huggingface.co/spaces/fgnt-upb/pvq_manipulation)
 
 Voice quality manipulation aims at modifying perceptual characteristics of speech such as breathiness, creakiness, or related voice attributes, while preserving linguistic content and speaker identity.
-This repository provides a research-oriented pipeline for controllable voice quality manipulation based on text-to-speech (TTS).
+This repository provides a research-oriented pipeline for controllable voice quality manipulation based on text-to-speech (TTS). You can also try the model interactively on Hugging Face Spaces [![Hugging Face Spaces](https://img.shields.io/badge/Hugging%20Face-Spaces-yellow?logo=huggingface&logoColor=black)](https://huggingface.co/spaces/fgnt-upb/pvq_manipulation).
 
 The system is built on top of a TTS backbone and introduces a dedicated manipulation block, which enables targeted modification of voice qualities.
 The manipulation is realized via a conditioned manipulation module based on Continuous Normalizing Flows (CNFs), allowing for smooth and interpretable control over continuous voice quality dimensions.
 
-The TTS backend is based on [YourTTS](https://github.com/coqui-ai/TTS), which is currently supported for Python versions < 3.12.
-For newer Python versions (≥ 3.12), the system automatically switches to [Coqui-TTS](https://github.com/idiap/coqui-ai-TTS), which provides ongoing support for modern Python releases.
+# TTS Backend and Compatibility
+The TTS backend is based on YourTTS, which is supported for Python versions below 3.12.
+
+For Python versions 3.12 and newer, the system automatically switches to Coqui-TTS.
+
+Currently, only [Coqui-TTS](https://github.com/idiap/coqui-ai-TTS) up to version 0.27 is supported. Later versions introduced substantial changes to the codebase and APIs that are not yet compatible with this project.
 
 > **_NOTE:_**
 This repository is under active development. The core voice quality manipulation pipeline is functional and can already be used for experimental studies and demonstrations.
